@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Simple Login Form</title>
+  <style>
+    :root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,'Helvetica Neue',Arial}
+    body{display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;background:#f3f4f6}
+    .card{background:#fff;padding:24px;border-radius:12px;box-shadow:0 6px 18px rgba(15,23,42,0.08);width:320px}
+    h1{font-size:18px;margin:0 0 12px}
+    label{display:block;font-size:13px;margin-top:10px}
+    input[type="text"],input[type="password"]{width:100%;padding:10px;border-radius:8px;border:1px solid #e5e7eb;margin-top:6px;box-sizing:border-box}
+    button{width:100%;margin-top:16px;padding:10px;border-radius:8px;border:0;background:#111827;color:#fff;font-weight:600;cursor:pointer}
+    .msg{margin-top:12px;font-size:14px}
+    .msg.success{color:green}
+    .msg.error{color:#b91c1c}
+    .credentials-note{font-size:12px;color:#6b7280;margin-top:10px}
+  </style>
+</head>
+<body>
+  <div class="card" role="main">
+    <h1>Login</h1>
+    <!-- Fixed credentials (for demo): username = admin, password = password123 -->
+    <form id="loginForm" autocomplete="off">
+      <label for="username">Username</label>
+      <input id="username" name="username" type="text" required />
+
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" required />
+
+      <button type="submit">Sign in</button>
+    </form>
+
+    <div id="message" class="msg" aria-live="polite"></div>
+  </div>
+
+  <script>
+    (function(){
+      // Fixed credentials
+      const FIXED_USERNAME = 'admin';
+      const FIXED_PASSWORD = 'password123';
+
+      const form = document.getElementById('loginForm');
+      const msg = document.getElementById('message');
+
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        msg.textContent = '';
+        msg.className = 'msg';
+
+        const username = document.getElementById('username').value.trim();
+        const password = document.getElementById('password').value;
+
+        // simple check against fixed credentials
+        if(username === FIXED_USERNAME && password === FIXED_PASSWORD){
+          msg.textContent = 'Login success.';
+          msg.classList.add('success');
+
+          // Optionally hide the form after successful login
+          form.style.display = 'none';
+
+          // You can perform further actions here, e.g., show protected content.
+        } else {
+          msg.textContent = 'Invalid username or password.';
+          msg.classList.add('error');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
